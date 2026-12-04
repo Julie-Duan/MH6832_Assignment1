@@ -1,0 +1,308 @@
+{
+  "stocks": [
+    {
+      "stock": "S1",
+      "r_up": 0.02,
+      "r_down": -0.02,
+      "p_up": 0.53,
+      "mean_return": 0.0011999999999999997,
+      "sd_return": 0.019963967541548448
+    },
+    {
+      "stock": "S2",
+      "r_up": 0.03,
+      "r_down": -0.025,
+      "p_up": 0.54,
+      "mean_return": 0.004699999999999999,
+      "sd_return": 0.027411858747629646
+    },
+    {
+      "stock": "S3",
+      "r_up": 0.04,
+      "r_down": -0.035,
+      "p_up": 0.55,
+      "mean_return": 0.006250000000000002,
+      "sd_return": 0.037312028891498254
+    },
+    {
+      "stock": "S4",
+      "r_up": 0.05,
+      "r_down": -0.045,
+      "p_up": 0.555,
+      "mean_return": 0.007725000000000006,
+      "sd_return": 0.04721175039118969
+    },
+    {
+      "stock": "S5",
+      "r_up": 0.06,
+      "r_down": -0.055,
+      "p_up": 0.56,
+      "mean_return": 0.009400000000000009,
+      "sd_return": 0.05708449877155793
+    },
+    {
+      "stock": "S6",
+      "r_up": 0.08,
+      "r_down": -0.07,
+      "p_up": 0.565,
+      "mean_return": 0.014749999999999989,
+      "sd_return": 0.07436354953873572
+    },
+    {
+      "stock": "S7",
+      "r_up": 0.1,
+      "r_down": -0.09,
+      "p_up": 0.57,
+      "mean_return": 0.01829999999999999,
+      "sd_return": 0.0940643928380979
+    },
+    {
+      "stock": "S8",
+      "r_up": 0.12,
+      "r_down": -0.11,
+      "p_up": 0.575,
+      "mean_return": 0.022249999999999985,
+      "sd_return": 0.11369888961638984
+    },
+    {
+      "stock": "S9",
+      "r_up": 0.15,
+      "r_down": -0.14,
+      "p_up": 0.58,
+      "mean_return": 0.028199999999999982,
+      "sd_return": 0.1431319670793356
+    },
+    {
+      "stock": "S10",
+      "r_up": 0.2,
+      "r_down": -0.18,
+      "p_up": 0.585,
+      "mean_return": 0.04229999999999999,
+      "sd_return": 0.187234371844488
+    }
+  ],
+  "grid": {
+    "L": 20.0,
+    "H": 60.0,
+    "step": 2.0,
+    "x0": 40.0,
+    "m": 20,
+    "G": [
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0,
+      32.0,
+      34.0,
+      36.0,
+      38.0,
+      40.0,
+      42.0,
+      44.0,
+      46.0,
+      48.0,
+      50.0,
+      52.0,
+      54.0,
+      56.0,
+      58.0
+    ]
+  },
+  "alpha": 0.03,
+  "gamma": 0.9,
+  "alpha_x0": 1.2,
+  "portfolios": [
+    {
+      "name": "P1",
+      "label": "P1: $10 S5 + $10 S6",
+      "cost": 20.0,
+      "mean_gain": 0.24149999999999996,
+      "sd_gain": 0.9374741329764784,
+      "all_up_gain": 1.4,
+      "all_down_gain": -1.25
+    },
+    {
+      "name": "P2",
+      "label": "P2: $15 S1 + $15 S2",
+      "cost": 30.0,
+      "mean_gain": 0.0885,
+      "sd_gain": 0.5086681138030965,
+      "all_up_gain": 0.75,
+      "all_down_gain": -0.675
+    },
+    {
+      "name": "P3",
+      "label": "P3: $10 S3 + $10 S4 + $10 S5",
+      "cost": 30.0,
+      "mean_gain": 0.23375000000000018,
+      "sd_gain": 0.8294442039703454,
+      "all_up_gain": 1.5,
+      "all_down_gain": -1.35
+    },
+    {
+      "name": "P4",
+      "label": "P4: $20 S7 + $20 S8",
+      "cost": 40.0,
+      "mean_gain": 0.8109999999999995,
+      "sd_gain": 2.951308015101101,
+      "all_up_gain": 4.4,
+      "all_down_gain": -4.0
+    },
+    {
+      "name": "P5",
+      "label": "P5: $20 S9 + $20 S10",
+      "cost": 40.0,
+      "mean_gain": 1.4099999999999995,
+      "sd_gain": 4.71353243332429,
+      "all_up_gain": 7.0,
+      "all_down_gain": -6.4
+    },
+    {
+      "name": "P6",
+      "label": "P6: $15 S6 + $15 S7 + $15 S8",
+      "cost": 45.0,
+      "mean_gain": 0.8294999999999995,
+      "sd_gain": 2.47865570925048,
+      "all_up_gain": 4.5,
+      "all_down_gain": -4.05
+    }
+  ],
+  "feasible_pairs": 77,
+  "risk_return_pair_at_x0": {
+    "a": "P4",
+    "b": "P1",
+    "mean": [
+      0.8109999999999995,
+      0.24149999999999996
+    ],
+    "sd": [
+      2.951308015101101,
+      0.9374741329764784
+    ]
+  },
+  "high_path_all_up_P5": {
+    "path": [
+      "40",
+      "46",
+      "52",
+      "58",
+      "High"
+    ],
+    "probability": 0.01325364819776009
+  },
+  "validation": [
+    {
+      "check": "d >= 10",
+      "passed": true,
+      "detail": "d = 10"
+    },
+    {
+      "check": "all r+ > 0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "all r- in (-1, 0)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "p pairwise distinct and in (0, 1)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "L < x0 < H",
+      "passed": true,
+      "detail": "L=20, x0=40, H=60"
+    },
+    {
+      "check": "x0 in G",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "G subset of [L, H), g0 = L, strictly increasing",
+      "passed": true,
+      "detail": "m = 20, G = {20, ..., 58}"
+    },
+    {
+      "check": "min b(a) <= L",
+      "passed": true,
+      "detail": "min b = 20"
+    },
+    {
+      "check": "no zero portfolio and all amounts nonnegative",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "analytic moments match enumeration",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "nontrivial menu at x0 (E and Var both larger)",
+      "passed": true,
+      "detail": "pairs (a, b): P1>P2, P1>P3, P3>P2, P4>P1, P4>P2, P4>P3, P5>P1, P5>P2, P5>P3, P5>P4"
+    },
+    {
+      "check": "High reachable from x0 (BFS)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "High reachable via all-up weeks with P5",
+      "passed": true,
+      "detail": "40 -> 46 -> 52 -> 58 -> High, probability 0.01325"
+    },
+    {
+      "check": "all-down week strictly lowers the state (m all-down weeks force exit)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "each P[x, a, :] sums to 1 (tol 1e-12)",
+      "passed": true,
+      "detail": "max error = 4.44e-16"
+    },
+    {
+      "check": "Y > 0 for every outcome, so rewards lie in (0, 1)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "number of feasible (x, a) pairs",
+      "passed": true,
+      "detail": "77"
+    }
+  ],
+  "episode_length_pilot": {
+    "always_P1": {
+      "mean_tau_from_x0": 25.287356321839106,
+      "sd_tau_from_x0": 5.731011890720944,
+      "p_low_from_x0": 1.0000000000000024,
+      "p_high_from_x0": 0.0,
+      "max_mean_tau_over_grid": 45.97701149425293,
+      "argmax_wealth": 58.0
+    },
+    "uniform_random": {
+      "mean_tau_from_x0": 26.19748754695953,
+      "sd_tau_from_x0": 9.188808188411423,
+      "p_low_from_x0": 0.9744383857276021,
+      "p_high_from_x0": 0.025561614272395748,
+      "max_mean_tau_over_grid": 33.17450956174483,
+      "argmax_wealth": 48.0
+    },
+    "optimal": {
+      "mean_tau_from_x0": 39.81036717183453,
+      "sd_tau_from_x0": 39.31414278990733,
+      "p_low_from_x0": 0.9999999999999958,
+      "p_high_from_x0": 0.0,
+      "max_mean_tau_over_grid": 94.10388110396612,
+      "argmax_wealth": 58.0
+    }
+  }
+}

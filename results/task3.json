@@ -1,0 +1,337 @@
+{
+  "benchmark_v_star_x0": 6.216564396484548,
+  "benchmark_source": "converged policy iteration (Task 2), exact evaluation",
+  "training_data": "sampled weekly returns from MarketEnv only; the known law is used only to evaluate frozen policies",
+  "seeds": {
+    "es": 1,
+    "eps_0.05": 2,
+    "eps_0.20": 3,
+    "test_es": 2026,
+    "test_eps": 2027
+  },
+  "epsilons": [
+    0.05,
+    0.2
+  ],
+  "episodes_per_run": 50000,
+  "checkpoints": [
+    100,
+    1000,
+    5000,
+    20000,
+    50000
+  ],
+  "exploring_start_distribution": "uniform over all feasible (x, a) pairs with x in G, a in A(x)",
+  "n_feasible_pairs": 77,
+  "initial_policies": {
+    "es": "deterministic P1 at every state (greedy for q_hat = 0 under the tie rule)",
+    "eps": "epsilon-greedy around greedy action P1 at every state"
+  },
+  "initial_q_hat": 0.0,
+  "tie_rule": "argmax of q_hat over A(x); smallest portfolio index among ties",
+  "update": "first-visit sample mean of discounted returns; policy improved at visited states after each episode",
+  "checkpoint_evaluation": {
+    "es": "greedy deterministic policy",
+    "eps": "actual epsilon-greedy policy (exploration retained)"
+  },
+  "checkpoint_results": {
+    "es": [
+      {
+        "n": 100,
+        "v_pi_x0": 5.858927526640959,
+        "greedy_at_x0": "P1",
+        "gap": 0.35763686984358944
+      },
+      {
+        "n": 1000,
+        "v_pi_x0": 6.13545172126816,
+        "greedy_at_x0": "P4",
+        "gap": 0.08111267521638865
+      },
+      {
+        "n": 5000,
+        "v_pi_x0": 6.188293971352592,
+        "greedy_at_x0": "P4",
+        "gap": 0.028270425131956323
+      },
+      {
+        "n": 20000,
+        "v_pi_x0": 6.201745046565855,
+        "greedy_at_x0": "P4",
+        "gap": 0.01481934991869327
+      },
+      {
+        "n": 50000,
+        "v_pi_x0": 6.202657670165091,
+        "greedy_at_x0": "P4",
+        "gap": 0.01390672631945744
+      }
+    ],
+    "eps_0.05": [
+      {
+        "n": 100,
+        "v_pi_x0": 6.043999717390469,
+        "greedy_at_x0": "P5",
+        "gap": 0.17256467909407913
+      },
+      {
+        "n": 1000,
+        "v_pi_x0": 6.099512017822962,
+        "greedy_at_x0": "P5",
+        "gap": 0.11705237866158669
+      },
+      {
+        "n": 5000,
+        "v_pi_x0": 6.1374281163186515,
+        "greedy_at_x0": "P5",
+        "gap": 0.0791362801658968
+      },
+      {
+        "n": 20000,
+        "v_pi_x0": 6.170106937836764,
+        "greedy_at_x0": "P4",
+        "gap": 0.046457458647783945
+      },
+      {
+        "n": 50000,
+        "v_pi_x0": 6.181811530488312,
+        "greedy_at_x0": "P4",
+        "gap": 0.034752865996236615
+      }
+    ],
+    "eps_0.20": [
+      {
+        "n": 100,
+        "v_pi_x0": 6.030503278662528,
+        "greedy_at_x0": "P4",
+        "gap": 0.18606111782202017
+      },
+      {
+        "n": 1000,
+        "v_pi_x0": 6.092610140476386,
+        "greedy_at_x0": "P4",
+        "gap": 0.12395425600816257
+      },
+      {
+        "n": 5000,
+        "v_pi_x0": 6.116964366388733,
+        "greedy_at_x0": "P4",
+        "gap": 0.0996000300958153
+      },
+      {
+        "n": 20000,
+        "v_pi_x0": 6.1354375395844665,
+        "greedy_at_x0": "P4",
+        "gap": 0.08112685690008181
+      },
+      {
+        "n": 50000,
+        "v_pi_x0": 6.1354375395844665,
+        "greedy_at_x0": "P4",
+        "gap": 0.08112685690008181
+      }
+    ]
+  },
+  "final_greedy_policies": {
+    "es": [
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P3",
+      "P1",
+      "P3",
+      "P1",
+      "P3",
+      "P4",
+      "P4",
+      "P4",
+      "P4",
+      "P4",
+      "P6",
+      "P6",
+      "P4",
+      "P2",
+      "P1"
+    ],
+    "eps_0.05": [
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P3",
+      "P3",
+      "P3",
+      "P3",
+      "P3",
+      "P4",
+      "P4",
+      "P4",
+      "P4",
+      "P6",
+      "P6",
+      "P1",
+      "P2",
+      "P2",
+      "P2"
+    ],
+    "eps_0.20": [
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P1",
+      "P3",
+      "P3",
+      "P3",
+      "P3",
+      "P3",
+      "P4",
+      "P4",
+      "P4",
+      "P4",
+      "P4",
+      "P2",
+      "P3",
+      "P3",
+      "P2",
+      "P1"
+    ]
+  },
+  "optimal_policy": [
+    "P1",
+    "P1",
+    "P1",
+    "P1",
+    "P1",
+    "P3",
+    "P3",
+    "P3",
+    "P3",
+    "P3",
+    "P4",
+    "P4",
+    "P4",
+    "P4",
+    "P4",
+    "P4",
+    "P4",
+    "P4",
+    "P3",
+    "P3"
+  ],
+  "training_episode_lengths": {
+    "es": {
+      "mean": 50.20304,
+      "max": 588
+    },
+    "eps_0.05": {
+      "mean": 35.01202,
+      "max": 455
+    },
+    "eps_0.20": {
+      "mean": 31.91384,
+      "max": 323
+    }
+  },
+  "pilot_exact_episode_lengths": {
+    "always_P1": {
+      "mean_tau_from_x0": 25.287356321839106,
+      "sd_tau_from_x0": 5.731011890720944,
+      "p_low_from_x0": 1.0000000000000024,
+      "p_high_from_x0": 0.0,
+      "max_mean_tau_over_grid": 45.97701149425293,
+      "argmax_wealth": 58.0
+    },
+    "uniform_random": {
+      "mean_tau_from_x0": 26.19748754695953,
+      "sd_tau_from_x0": 9.188808188411423,
+      "p_low_from_x0": 0.9744383857276021,
+      "p_high_from_x0": 0.025561614272395748,
+      "max_mean_tau_over_grid": 33.17450956174483,
+      "argmax_wealth": 48.0
+    },
+    "optimal": {
+      "mean_tau_from_x0": 39.81036717183453,
+      "sd_tau_from_x0": 39.31414278990733,
+      "p_low_from_x0": 0.9999999999999958,
+      "p_high_from_x0": 0.0,
+      "max_mean_tau_over_grid": 94.10388110396612,
+      "argmax_wealth": 58.0
+    }
+  },
+  "table2": {
+    "n_test": 10000,
+    "epsilon_policy_used": 0.05,
+    "simulated": {
+      "es_greedy": {
+        "frac_low": 1.0,
+        "frac_high": 0.0,
+        "mean_tau": 38.1016,
+        "se_mean_tau": 0.3577161218429813,
+        "max_tau": 492,
+        "first_action_at_x0": {
+          "P1": 0,
+          "P2": 0,
+          "P3": 0,
+          "P4": 10000,
+          "P5": 0,
+          "P6": 0
+        },
+        "action_use_frequency": {
+          "P1": 0.4621616939971025,
+          "P2": 0.054401914880215,
+          "P3": 0.16486446763390514,
+          "P4": 0.23123175929619755,
+          "P5": 0.0,
+          "P6": 0.08734016419257984
+        }
+      },
+      "eps_0.05": {
+        "frac_low": 0.9971,
+        "frac_high": 0.0029,
+        "mean_tau": 34.1772,
+        "se_mean_tau": 0.24257342023070094,
+        "max_tau": 291,
+        "first_action_at_x0": {
+          "P1": 106,
+          "P2": 107,
+          "P3": 90,
+          "P4": 9594,
+          "P5": 103,
+          "P6": 0
+        },
+        "action_use_frequency": {
+          "P1": 0.4012441042566389,
+          "P2": 0.03428894116545533,
+          "P3": 0.31435284341607855,
+          "P4": 0.14860784382570838,
+          "P5": 0.002978593916412111,
+          "P6": 0.09852767341970671
+        }
+      }
+    },
+    "exact_cross_check": {
+      "es_greedy": {
+        "p_low": 0.9999999999999994,
+        "p_high": 0.0,
+        "mean_tau": 38.56266277833464,
+        "sd_tau": 36.259251493320946
+      },
+      "eps_0.05": {
+        "p_low": 0.9970037770611851,
+        "p_high": 0.0029962229388092922,
+        "mean_tau": 34.45413475777615,
+        "sd_tau": 24.390285914013862
+      },
+      "optimal_pi": {
+        "p_low": 0.9999999999999958,
+        "p_high": 0.0,
+        "mean_tau": 39.81036717183453,
+        "sd_tau": 39.31414278990733
+      }
+    }
+  }
+}
