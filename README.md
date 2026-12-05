@@ -188,9 +188,13 @@ Table 2 (`results/table2.csv`, 10,000 fresh episodes from x0; exact values in br
 | Greedy after exploring starts | 1.0000 [1.0000] | 0.0000 [0.0000] | 38.10, SE 0.36 [38.56] |
 | epsilon-greedy (epsilon = 0.05) | 0.9971 [0.9970] | 0.0029 [0.0030] | 34.18, SE 0.24 [34.45] |
 
-The upper exit is essentially never taken by greedy policies: rewards are always positive, so
-reaching High ends the reward stream early, and near H the optimal policy de-risks to P3. Only the
-exploration of the epsilon-greedy policy (occasional P5/P6) produces some High exits.
+The greedy policies essentially never take the upper exit: rewards are always positive, so reaching
+High ends the reward stream early, and near H the policies de-risk (optimal policy: P3 at 56-58;
+the tested exploring-starts policy: P2 at 56 and P1 at 58, whose maximum one-week gains of $0.75 and
+$1.40 cannot reach 60). The exact upper-exit probability of the tested ES policy from x0 is 0.
+For the 0.05-greedy policy, High exits come only from exploratory choices near H: P5 at 54
+(S9 and S10 both up gives Y = 61) contributes most, with smaller contributions from P4 at 56-58
+(S7 and S8 both up gives Y = 60.40) and P6; the exact upper-exit probability is 0.0030.
 
 ## 7. Repository structure
 
