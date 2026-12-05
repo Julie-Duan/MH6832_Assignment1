@@ -194,7 +194,7 @@ the tested exploring-starts policy: P2 at 56 and P1 at 58, whose maximum one-wee
 $1.40 cannot reach 60). The exact upper-exit probability of the tested ES policy from x0 is 0.
 For the 0.05-greedy policy, High exits come only from exploratory choices near H: P5 at 54
 (S9 and S10 both up gives Y = 61) contributes most, with smaller contributions from P4 at 56-58
-(S7 and S8 both up gives Y = 60.40) and P6; the exact upper-exit probability is 0.0030.
+(S7 and S8 both up gives Y = 60.40 from 56) and P6; the exact upper-exit probability is 0.0030.
 
 ## 7. Repository structure
 
