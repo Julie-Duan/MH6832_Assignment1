@@ -59,18 +59,38 @@ lowers the state for every feasible action, so m consecutive all-down weeks forc
 
 Python >= 3.10 (tested with Python 3.13). Only `numpy` and `matplotlib` are used.
 
+**macOS / Linux**
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+git clone https://github.com/Julie-Duan/MH6832_Assignment1.git
+cd MH6832_Assignment1
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/Julie-Duan/MH6832_Assignment1.git
+cd MH6832_Assignment1
+py -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+After activation, `python` refers to the virtual environment's interpreter, so the commands below
+work on every platform. All later commands are run from the repository root with the virtual
+environment active.
 
 ## 4. How to reproduce
 
 Run from the repository root. Each script is self-contained (it recomputes everything it needs) and
-writes into `figures/` and `results/`, creating them if necessary. Timings are on a laptop.
+writes into `figures/` and `results/`, creating them if necessary (the committed copies are
+overwritten). Timings are approximate and depend on the machine. The scripts can be run in any
+order; each one is independent of the others' output files.
 
-**Market summary and validation** (optional, < 1 s):
+**Market summary and validation** (optional, a few seconds):
 
 ```bash
 python market.py
@@ -79,7 +99,7 @@ python market.py
 Prints the stock and portfolio tables, all validation checks (PASS/FAIL), the High-reaching path and
 the episode-length pilot; writes `results/market_summary.json`.
 
-**Task 1: value iteration** (about 1 s):
+**Task 1: value iteration** (a few seconds):
 
 ```bash
 python task1_value_iteration.py
@@ -88,7 +108,7 @@ python task1_value_iteration.py
 Writes `figures/value_iteration.pdf` and `results/task1.json`. Last printed line (Figure 1 caption):
 `Final v(x0)=6.216564, greedy portfolio at x0 = P4 ($20 S7 + $20 S8), eta=1e-10, K=192 sweeps`.
 
-**Task 2: policy iteration** (about 1 s):
+**Task 2: policy iteration** (a few seconds):
 
 ```bash
 python task2_policy_iteration.py
@@ -98,7 +118,7 @@ Writes `figures/policy_iteration.pdf`, `results/table1.csv`, `results/table1_ful
 `results/task2.json`. Prints `v(x0)` per round (`5.985853 -> 6.100179 -> 6.216564`), Table 1,
 the maximum difference to value iteration (`7.169e-10 <= 9.0e-10`) and the differing actions (none).
 
-**Task 3: first-visit Monte Carlo control** (about 25 s):
+**Task 3: first-visit Monte Carlo control** (about 1–2 minutes; three runs of 50,000 episodes):
 
 ```bash
 python task3_mc_control.py
@@ -128,6 +148,11 @@ at `x0` at the first and last checkpoints) and Table 2 with the exact cross-chec
 | Table 2 test | 10,000 fresh episodes from `x0` per policy; seeds 2026 (ES greedy), 2027 (epsilon = 0.05) |
 
 ## 6. Expected key results
+
+All runs are deterministic (fixed seeds), so a rerun reproduces every number below and every
+point in the three figures. Raw floats in `results/` may differ from the committed files only in
+the last one or two digits (about 1e-14) across machines because of floating-point rounding in the
+linear algebra; all reported values, policies and figures are unchanged.
 
 | Quantity | Value |
 |---|---|
@@ -170,10 +195,9 @@ exploration of the epsilon-greedy policy (occasional P5/P6) produces some High e
 ## 7. Repository structure
 
 ```
-mh6832-assignment1/
+MH6832_Assignment1/
 ├── README.md
 ├── requirements.txt
-├── .gitignore
 ├── market.py                 # shared parameters, exact model, projection, sampler, evaluation, validation
 ├── task1_value_iteration.py  # -> figures/value_iteration.pdf, results/task1.json
 ├── task2_policy_iteration.py # -> figures/policy_iteration.pdf, results/task2.json, results/table1*.csv
